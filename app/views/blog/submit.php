@@ -44,3 +44,9 @@
 		</div>
 	</div>
 </div>
+
+<script>
+	document.addEventListener('DOMContentLoaded', function() {
+		window.setWidgetCentered(document.querySelector('#column-window-blog-post-submit'));
+	});
+</script>

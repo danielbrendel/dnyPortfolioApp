@@ -1,3 +1,5 @@
+@include('widgets/_all.php')
+
 <div class="column is-half" id="column-window-blog-post-view">
 	<div class="window">
 		<div class="title-bar">
@@ -34,3 +36,9 @@
 		</div>
 	</div>
 </div>
+
+<script>
+	document.addEventListener('DOMContentLoaded', function() {
+		window.setWidgetCentered(document.querySelector('#column-window-blog-post-view'));
+	});
+</script>

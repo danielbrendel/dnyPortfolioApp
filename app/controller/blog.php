@@ -8,6 +8,12 @@
 class BlogController extends BaseController {
 	const INDEX_LAYOUT = 'layout';
 
+	private $projects = null;
+	private $shouts = null;
+	private $visitcount = null;
+	private $backgrounds = null;
+	private $applets = null;
+
 	/**
 	 * Perform base initialization
 	 * 
@@ -20,6 +26,17 @@ class BlogController extends BaseController {
 		if (!env('APP_ENABLE_BLOG')) {
 			abort(403);
 			exit();
+		}
+
+		$this->projects = Projects::getAll();
+		$this->shouts = Shoutbox::pickMessages(10);
+		$this->visitcount = Utils::getVisitorCount();
+
+		$this->backgrounds = Utils::getBackgroundImageList();
+
+		$this->applets = null;
+		if (env('APP_ENABLE_APPLETS')) {
+			$this->applets = Applets::getList();
 		}
 	}
 
@@ -76,25 +93,16 @@ class BlogController extends BaseController {
 				throw new \Exception('Post not found: ' . $slug);
 			}
 
-			$visitcount = Utils::getVisitorCount();
 			$viewers = Utils::getViewerCount($slug);
-
-			$projects = Projects::getAll();
-
-			$backgrounds = Utils::getBackgroundImageList();
-
-			$applets = null;
-			if (env('APP_ENABLE_APPLETS')) {
-				$applets = Applets::getList();
-			}
 
             return parent::view(['content', 'blog/view'], [
 				'post' => $post,
-				'visitcount' => $visitcount,
 				'viewers' => $viewers,
-				'projects' => $projects,
-				'backgrounds' => $backgrounds,
-				'applets' => $applets,
+				'visitcount' => $this->visitcount,
+				'projects' => $this->projects,
+				'shouts' => $this->shouts,
+				'backgrounds' => $this->backgrounds,
+				'applets' => $this->applets,
 				'_meta_title' => $post->get('title') . ' | ' . env('APP_AUTHOR') . ' | Blog',
 				'_meta_description' => Utils::descriptify($post->get('content')),
 				'_meta_url' => url('/blog/' . $post->get('slug')),
@@ -120,24 +128,13 @@ class BlogController extends BaseController {
 				throw new \Exception('Access denied');
 			}
 
-			$projects = Projects::getAll();
-			$shouts = Shoutbox::pickMessages(10);
-			$visitcount = Utils::getVisitorCount();
-
-			$backgrounds = Utils::getBackgroundImageList();
-
-			$applets = null;
-			if (env('APP_ENABLE_APPLETS')) {
-				$applets = Applets::getList();
-			}
-
 			return parent::view(['content', 'blog/submit'], [
 				'token' => $token,
-				'projects' => $projects,
-				'shouts' => $shouts,
-				'visitcount' => $visitcount,
-				'backgrounds' => $backgrounds,
-				'applets' => $applets
+				'visitcount' => $this->visitcount,
+				'projects' => $this->projects,
+				'shouts' => $this->shouts,
+				'backgrounds' => $this->backgrounds,
+				'applets' => $this->applets,
 			]);
 		} catch (\Exception $e) {
 			return redirect('/');
@@ -164,7 +161,12 @@ class BlogController extends BaseController {
         return parent::view(['content', 'blog/preview'], [
 			'title' => $title,
 			'content' => $content,
-			'token' => $token
+			'token' => $token,
+			'visitcount' => $this->visitcount,
+			'projects' => $this->projects,
+			'shouts' => $this->shouts,
+			'backgrounds' => $this->backgrounds,
+			'applets' => $this->applets,
 		]);
     }
 
