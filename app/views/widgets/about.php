@@ -14,7 +14,7 @@
 			</div>
 			
 			<div class="window-content-frame window-content-frame-text">
-				<p>Hey there! I'm <strong>Daniel Brendel</strong>, a senior indie software developer and project founder!</p>
+				<p>Hey there! I'm <strong>Daniel Brendel</strong>, a passionate {{ env('APP_DESCRIPTION') }}.</p>
 
 				<p>
 					I love creating complex software products across a range of fields, including web development, game development, and application development. 
@@ -23,8 +23,6 @@
 					I have strong expertise in designing and building complex software ecosystems. 
 					I'm also an open-source advocate and passionate about promoting the values of Free and Open-Source Software.
 				</p>
-
-				<p> If you want to discuss a potential project or job, please feel free to contact me via the button below.</p>
 				
 				<p>
 					Outside of my profession, I enjoy sports (mostly weightlifting and cardio), playing video games, attending nerd-culture conventions, 

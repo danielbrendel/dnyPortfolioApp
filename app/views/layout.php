@@ -181,7 +181,7 @@
                 let initialVisit = parseInt(window.readSetting('initial-visit', '0'));
                 if (!initialVisit) {
                     setTimeout(function() {
-                        window.notify('Hello there!', 'Welcome to my portfolio app', 'info', 10000);
+                        window.notify('{{ env('APP_INITIAL_WELCOME_MSG_TITLE') }}', '{{ env('APP_INITIAL_WELCOME_MSG_BODY') }}', 'info', 10000);
                         window.saveSetting('initial-visit', '1', false);
                     }, 3500);
                 }
